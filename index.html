@@ -72,4 +72,10 @@ function rech(){let l=document.getElementById('l-t').value,q=document.getElement
 function dico(){let l=document.getElementById('l-d').value,c=document.getElementById('c-d').value,q=document.getElementById('id').value.toLowerCase().trim();document.getElementById('rd').innerHTML=DB[l].filter(x=>(!c||x.c===c)&&(!q||x.l.toLowerCase().includes(q)||x.f.toLowerCase().includes(q))).slice(0,100).map(x=>card(x,l)).join('')}
 function qNext(){let l=document.getElementById('l-q').value,p=DB[l],o=document.getElementById('qo');document.getElementById('qf').textContent='';if(p.length<4)return;let c=p[Math.floor(Math.random()*p.length)];document.getElementById('qc').textContent=l+' • '+c.c;document.getElementById('qt').textContent='Que signifie « '+c.l+' » ?';let ch=[c.f];while(ch.length<4){let r=p[Math.floor(Math.random()*p.length)].f;if(!ch.includes(r))ch.push(r)}ch.sort(()=>Math.random()-.5);o.innerHTML='';ch.forEach(r=>{let b=document.createElement('button');b.className='b-sl';b.style.cssText='width:100%;margin-bottom:8px;text-align:left;color:#fff;padding:13px';b.textContent=r;b.onclick=()=>{tq++;document.querySelectorAll('#qo button').forEach(x=>x.disabled=true);if(r===c.f){sc++;b.style.background='#10B981';document.getElementById('qf').innerHTML='<span style="color:#10B981">✅ Bonne réponse !</span>'}else{b.style.background='#EF4444';document.getElementById('qf').innerHTML='<span style="color:#EF4444">❌ Réponse : '+c.f+'</span>'}document.getElementById('sc').textContent=sc+' / '+tq;par(c.l)};o.appendChild(b)})}
 rech();dico();qNext();
-</script></body></html>
+</script></body><article>
+  <h2>Titre de ton article ici</h2>
+  <p>Publié le 28 novembre 2026</p>
+  <p>Écris ici ton premier paragraphe. Raconte quelque chose d'utile, avec tes propres mots. Il faut au moins 400-500 mots pour que Google aime.</p>
+  <p>Deuxième paragraphe...</p>
+  <p>Troisième paragraphe...</p>
+</article></html>
